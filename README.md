@@ -14,7 +14,7 @@ This plugin bundles Firecrawl's hosted [MCP server](https://github.com/firecrawl
 - **Scrape** - Extract clean markdown content from any webpage, with JavaScript rendering
 - **Map** - Discover all URLs on a website
 - **Crawl** - Extract content from entire websites
-- **Interact** - Drive a live browser session on a scraped page: click, fill forms, navigate flows, handle pagination/infinite scroll, and log in
+- **Interact** - Drive a live browser session on a scraped page to click, fill forms, navigate flows, handle pagination or infinite scroll, and log in
 
 Firecrawl handles JavaScript rendering, retries and dynamic pages for you.
 
