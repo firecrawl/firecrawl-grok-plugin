@@ -1,22 +1,22 @@
 # Firecrawl Plugin for Grok Build
 
-The context API for AI agents, in Grok Build: search, scrape, and interact with the web, and get back clean Markdown or structured data.
+Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else. On the web, your agent can search, read any page and act on it. In Alexandria, it calls data providers for company filings, court records, research papers and more, and gets the answer from the source. It's one account and one key, and it works in the tools you already use.
 
-This plugin bundles Firecrawl's hosted [MCP server](https://github.com/firecrawl/firecrawl-mcp-server) plus a set of skills, giving Grok Build the ability to scrape, search, crawl, map, extract, and monitor the web, run Alexandria data providers for structured records, and search an index of developer sources for code questions. Installing the plugin wires up the MCP automatically — the first web action signs you in through your browser, with no API key to paste.
+This plugin bundles Firecrawl's hosted [MCP server](https://github.com/firecrawl/firecrawl-mcp-server) plus a set of skills, giving Grok Build the ability to search, scrape, crawl, map, interact with and monitor the web, run Firecrawl Alexandria data providers for structured records, and search an index of developer sources for code questions. Installing the plugin wires up the MCP automatically. The first web action signs you in through your browser, with no API key to paste.
 
-**The hosted MCP is the primary way this plugin works** — its native `firecrawl_*` tools are the default execution path for every web operation. The [Firecrawl CLI](https://github.com/firecrawl/cli) is an optional fallback, used only when the MCP is unavailable or for local-file workflows (`download`/`parse`) that a remote server can't perform.
+**The hosted MCP is the primary way this plugin works.** Its native `firecrawl_*` tools are the default execution path for every web operation. The [Firecrawl CLI](https://github.com/firecrawl/cli) is an optional fallback, used only when the MCP is unavailable or for local-file workflows (`download`/`parse`) that a remote server can't perform.
 
 ## Features
 
 - **Search** - Web search with optional scraping of results (supports web, news, and image sources)
 - **Developer search** - Answer a code question from the primary source: GitHub issues, merged pull requests, READMEs, and curated documentation sites, returned as matched passages
-- **Alexandria** - Discover catalogued data providers (official APIs, licensed publishers, Firecrawl indexes) with search, read their contracts, and execute them for structured records instead of scraping pages
+- **Firecrawl Alexandria** - Find data providers and Firecrawl indexes, read their contracts, and run them for structured records from the source
 - **Scrape** - Extract clean markdown content from any webpage, with JavaScript rendering
 - **Map** - Discover all URLs on a website
 - **Crawl** - Extract content from entire websites
-- **Interact** - Drive a live browser session on a scraped page — click, fill forms, navigate flows, handle pagination/infinite scroll, and log in
+- **Interact** - Drive a live browser session on a scraped page: click, fill forms, navigate flows, handle pagination/infinite scroll, and log in
 
-All operations include automatic JavaScript rendering, anti-bot handling, and proxy rotation.
+Firecrawl handles JavaScript rendering, retries and dynamic pages for you.
 
 ## Installation
 
