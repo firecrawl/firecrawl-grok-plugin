@@ -5,7 +5,7 @@ description: |
 allowed-tools:
   - mcp__firecrawl__firecrawl_scrape
   - mcp__firecrawl__firecrawl_search
-  - mcp__firecrawl__firecrawl_search_feedback
+  - mcp__firecrawl__firecrawl_feedback
   - mcp__firecrawl__firecrawl_developer_search
   - mcp__firecrawl__firecrawl_find_tools
   - mcp__firecrawl__firecrawl_map
@@ -37,7 +37,7 @@ This plugin bundles Firecrawl's hosted **MCP server**. When it's connected, pref
 | Action                  | MCP tool                                                             |
 | ----------------------- | -------------------------------------------------------------------- |
 | Scrape a URL            | `firecrawl_scrape`                                                   |
-| Web search              | `firecrawl_search` (+ `firecrawl_search_feedback`)                   |
+| Web search              | `firecrawl_search` (+ `firecrawl_feedback`, endpoint `search`)       |
 | Developer/code search   | `firecrawl_developer_search`                                         |
 | Structured data providers (Alexandria) | `firecrawl_search` (source `alexandria`) + `firecrawl_find_tools`, executed by `firecrawl_scrape` |
 | Discover URLs on a site | `firecrawl_map`                                                      |
