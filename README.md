@@ -8,6 +8,7 @@ This plugin bundles Firecrawl's hosted [MCP server](https://github.com/firecrawl
 
 ## Features
 
+- **Batches** - Group independent searches, page reads and supported provider calls. Track progress, export results or stop queued work.
 - **Search** - Web search with optional scraping of results (supports web, news, and image sources)
 - **Developer search** - Answer a code question from the primary source: GitHub issues, merged pull requests, READMEs, and curated documentation sites, returned as matched passages
 - **Alexandria** - Discover catalogued data providers (official APIs, licensed publishers, Firecrawl indexes) with search, read their contracts, and execute them for structured records instead of scraping pages
@@ -32,7 +33,7 @@ The first time Grok uses a Firecrawl tool, you'll be prompted to authorize in yo
 
 ### Optional: Firecrawl CLI (for local-file parsing)
 
-The bundled MCP covers the full remote toolset (scrape, search, find_tools, crawl, map, extract, agent, interact, monitor). The one capability it can't provide is parsing files on your local disk — for that, install the [Firecrawl CLI](https://github.com/firecrawl/cli):
+The bundled MCP covers the full remote toolset (scrape, search, batches, find_tools, crawl, map, extract, agent, interact, monitor). The one capability it can't provide is parsing files on your local disk — for that, install the [Firecrawl CLI](https://github.com/firecrawl/cli):
 
 ```bash
 npm install -g firecrawl-cli
