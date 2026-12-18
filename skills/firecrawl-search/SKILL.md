@@ -6,6 +6,11 @@ allowed-tools:
   - mcp__firecrawl__firecrawl_search
   - mcp__firecrawl__firecrawl_feedback
   - mcp__firecrawl__firecrawl_find_tools
+  - mcp__firecrawl__firecrawl_batch_create
+  - mcp__firecrawl__firecrawl_batch_run
+  - mcp__firecrawl__firecrawl_batch_status
+  - mcp__firecrawl__firecrawl_batch_export
+  - mcp__firecrawl__firecrawl_batch_cancel
   - Bash(firecrawl *)
   - Bash(npx firecrawl *)
 ---
@@ -13,6 +18,10 @@ allowed-tools:
 # firecrawl search
 
 ## Via the Firecrawl MCP (preferred)
+
+For three or more independent searches, page reads, or supported Alexandria calls, use `firecrawl_batch_create` with `ops` if available. Check provider terms and costs first. For asynchronous work, ensure `firecrawl_batch_status` is available before submitting. Otherwise, use individual calls. Keep dependent steps in order.
+
+Save `job.id` as `jobId`. Use `firecrawl_batch_status` to check progress before retrying. Request small result pages with `includeData: true`. Append work with `firecrawl_batch_run`, download results with `firecrawl_batch_export`, and stop queued work with `firecrawl_batch_cancel` only when requested.
 
 This plugin bundles the Firecrawl MCP server. When it's connected, prefer the native **`firecrawl_search`** tool over the CLI (and **`firecrawl_feedback`** with `endpoint: "search"` to report result quality) — it needs no local install and authenticates through the plugin's one-time browser sign-in. The `firecrawl` CLI commands below are the fallback for when the MCP isn't connected.
 

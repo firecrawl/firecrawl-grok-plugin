@@ -6,17 +6,26 @@ allowed-tools:
   - mcp__firecrawl__firecrawl_search
   - mcp__firecrawl__firecrawl_find_tools
   - mcp__firecrawl__firecrawl_scrape
+  - mcp__firecrawl__firecrawl_batch_create
+  - mcp__firecrawl__firecrawl_batch_run
+  - mcp__firecrawl__firecrawl_batch_status
+  - mcp__firecrawl__firecrawl_batch_export
+  - mcp__firecrawl__firecrawl_batch_cancel
   - Bash(firecrawl *)
   - Bash(npx firecrawl *)
 ---
 
 # Firecrawl Alexandria
 
-Alexandria adds ready-made data providers to Firecrawl search and scrape. There is no new tool for execution: `firecrawl_search` discovers providers, `firecrawl_find_tools` reads a provider's contract, and `firecrawl_scrape` runs the selected capability and returns structured records. Discovery is free. Execution is billed at the price shown on the capability.
+Alexandria adds ready-made data providers to Firecrawl search and scrape. `firecrawl_search` discovers providers, `firecrawl_find_tools` reads a provider's contract, and `firecrawl_scrape` runs the selected capability and returns structured records. Discovery is free. Execution is billed at the price shown on the capability.
 
 Alexandria needs a signed-in Firecrawl account. The plugin's one-time browser sign-in covers it; a keyless session gets `Alexandria requires an API key on a team with Alexandria access`, in which case ask the user to sign in (`/mcp`) or fall back to ordinary search and scrape.
 
 ## Via the Firecrawl MCP (preferred)
+
+For three or more independent searches, page reads, or supported Alexandria calls, use `firecrawl_batch_create` with `ops` if available. Check provider terms and costs first. For asynchronous work, ensure `firecrawl_batch_status` is available before submitting. Otherwise, use individual calls. Keep dependent steps in order.
+
+Save `job.id` as `jobId`. Use `firecrawl_batch_status` to check progress before retrying. Request small result pages with `includeData: true`. Append work with `firecrawl_batch_run`, download results with `firecrawl_batch_export`, and stop queued work with `firecrawl_batch_cancel` only when requested.
 
 **1. Discover.** Search with the user's actual question and the `alexandria` source. Keep their market, location, and constraints in the query. Results land in `data.tools` beside any web results.
 
